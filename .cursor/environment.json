@@ -1,0 +1,5 @@
+{
+  "name": "Plate",
+  "install": "[ ! -d '/agent/repos/Plate' ] || cd '/agent/repos/Plate' || exit $?\nnpm ci",
+  "start": "[ ! -d '/agent/repos/Plate' ] || cd '/agent/repos/Plate' || exit $?\nif curl -sf -o /dev/null --max-time 2 http://127.0.0.1:3000/; then\n  echo \"dev server already listening on :3000\"\n  exit 0\nfi\nexec env -u DATABASE_URL npm run dev -- --hostname 127.0.0.1 --port 3000"
+}
